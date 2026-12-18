@@ -39,3 +39,12 @@ footer{flex-wrap:wrap;margin-top:22px;border-top:1px solid #d5dfe4;padding-top:2
 
 .lesson-picture{margin:24px 0 12px}
 .lesson-picture img{display:block;max-width:100%;height:auto;max-height:540px;object-fit:contain;margin:auto;border-radius:8px}
+.topic{margin:1.6em 0 .6em;color:#123754}
+.prompt{margin:1.6em 0 .45em;color:#075b36;font-size:1.1em;border-left:4px solid #289360;padding-left:10px}
+.prompt+p{margin-top:0}
+.terms{background:#fff6db;border-radius:8px;padding:14px 18px;color:#493807}
+.terms strong{display:block;color:#644800}
+.concept{color:#064a35;background:#ddf4e6;padding:1px 4px;border-radius:4px}
+.practice-steps{list-style:none;padding:0}
+.practice-steps li{margin:.7em 0;padding-left:1.4em;text-indent:-1.4em}
+.credits{margin-top:32px;font-size:14px;color:#435366}

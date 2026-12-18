@@ -5,7 +5,7 @@ from io import BytesIO
 from django.http import FileResponse, Http404
 from cryptography.fernet import InvalidToken
 from .introduction import package
-from .illustrations import blocks, illustrations, read_picture
+from .illustrations import illustrations, lesson_sections, read_picture
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
@@ -111,9 +111,7 @@ def reader(request, slug, pk=None):
         except (KeyError, ValueError, FileNotFoundError, InvalidToken):
             # Missing media should not prevent access to the lesson text.
             records = None
-        if records:
-            for field in ('body', 'activity'):
-                content[field] = blocks(getattr(current, field), records, field)
+        content = lesson_sections(current, records)
     return render(request, 'learning/reader.html', {
         'content': content,
         'course': course, 'lessons': lessons, 'current': current, 'form': form,

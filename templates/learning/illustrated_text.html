@@ -5,9 +5,21 @@
                  alt="{{ part.picture.alt }}" width="{{ part.picture.width }}" height="{{ part.picture.height }}"
                  loading="lazy" decoding="async">
         </figure>
+    {% elif part.heading %}
+        <h2 class="topic">{{ part.heading }}</h2>
+    {% elif part.prompt %}
+        <h3 class="prompt">{{ part.prompt }}</h3>
+    {% elif part.terms %}
+        <p class="terms"><strong>Key words</strong> {{ part.terms }}</p>
+    {% elif part.term %}
+        <p><strong class="concept">{{ part.term }}</strong> {{ part.text }}</p>
+    {% elif part.steps %}
+        <ol class="practice-steps">
+            {% for step in part.steps %}<li>{{ step }}</li>{% endfor %}
+        </ol>
     {% else %}
         {{ part.text|linebreaks }}
     {% endif %}
 {% empty %}
-    {{ fallback|linebreaks }}
+    {% if not content %}{{ fallback|linebreaks }}{% endif %}
 {% endfor %}

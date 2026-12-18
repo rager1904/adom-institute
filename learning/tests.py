@@ -156,3 +156,18 @@ class LearningTests(TestCase):
             self.user.groups.clear()
             self.assertEqual(self.client.get(url).status_code, 404)
             read.assert_called_once()
+
+    def test_photo_ids_removed_without_losing_lesson_numbers(self):
+        from .illustrations import lesson_sections
+
+        self.lesson.body = ('Pexels  /  2115217\n\nWORKED EXAMPLE\n\n3 x K12 = K36.\n\n'
+                            'Darkone  /  CC BY-SA/2.5 Mouse controls the pointer.\n\n'
+                            'Key words mouse, keyboard')
+        self.lesson.activity = '1. Choose a device.\n\n2. Name its inputs.\n\nYOUR TURN'
+        result = lesson_sections(self.lesson, None)
+        self.assertNotIn('2115217', str(result))
+        self.assertEqual(result['credits'], ['Darkone / CC BY-SA/2.5'])
+        self.assertIn({'text': '3 x K12 = K36.'}, result['body'])
+        self.assertIn({'terms': 'mouse, keyboard'}, result['body'])
+        self.assertEqual(len(result['activity'][0]['steps']), 2)
+        self.assertEqual(result['activity'][1]['prompt'], 'Your turn')

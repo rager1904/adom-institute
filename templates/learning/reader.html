@@ -45,4 +45,10 @@
         <button name="action" value="complete">Mark complete and continue →</button>
     </footer>
 </form>
+{% if content.credits %}
+<details class="credits">
+    <summary>Image credits</summary>
+    <ul>{% for credit in content.credits %}<li>{{ credit }}</li>{% endfor %}</ul>
+</details>
+{% endif %}
 {% endblock %}
