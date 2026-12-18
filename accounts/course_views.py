@@ -1,10 +1,17 @@
 from urllib.parse import urlencode
 
-from django.http import Http404
+import os
+from io import BytesIO
+
+from django.conf import settings
+from cryptography.fernet import Fernet, InvalidToken
+from django.views.decorators.cache import never_cache
+from django.utils.decorators import method_decorator
+from django.http import FileResponse, Http404
 from django.core.paginator import Paginator
 from django.views.generic import TemplateView
 
-from .course_catalog import CATEGORIES, COURSES, COURSES_BY_SLUG
+from .course_catalog import CATEGORIES, COURSES, COURSES_BY_SLUG, FUNDAMENTALS
 
 
 class PublicCourseListView(TemplateView):
@@ -28,6 +35,52 @@ class PublicCourseListView(TemplateView):
         return context
 
 
+STUDY_FILES = {
+    'study': 'Learner handbook and portfolio rubric',
+    **{f'module-{i}': f'Module {i} - {title}'
+       for i, (title, _) in enumerate(FUNDAMENTALS['outline'], 1)},
+}
+
+
+def fundamentals_files(user):
+    if not user.is_authenticated or not user.is_active:
+        return {}
+    groups = set(user.groups.values_list('name', flat=True))
+    instructor = user.is_superuser or 'Fundamentals instructors' in groups
+    if not instructor and 'Fundamentals learners' not in groups:
+        return {}
+    files = STUDY_FILES.copy()
+    if instructor or 'Fundamentals exam access' in groups:
+        files['exam'] = 'Final examination'
+    if instructor:
+        files['teaching'] = 'Instructor guides, answers and invigilation materials'
+    return files
+
+
+@never_cache
+def fundamentals_download(request, key):
+    if key not in fundamentals_files(request.user):
+        raise Http404
+    path = settings.BASE_DIR / 'private_courses' / 'fundamentals' / f'{key}.zip'
+    try:
+        stream = path.open('rb')
+    except FileNotFoundError:
+        secret = os.environ.get('FUNDAMENTALS_ARCHIVE_KEY', '').strip()
+        encrypted = settings.BASE_DIR / 'course_packages' / 'fundamentals' / f'{key}.enc'
+        if not secret:
+            raise Http404
+        try:
+            payload = Fernet(secret.encode()).decrypt(encrypted.read_bytes())
+        except (FileNotFoundError, InvalidToken, ValueError):
+            raise Http404 from None
+        label, _, data = payload.partition(b'\0')
+        if label != key.encode():
+            raise Http404
+        stream = BytesIO(data)
+    return FileResponse(stream, as_attachment=True, filename=f'fundamentals-{key}.zip')
+
+
+@method_decorator(never_cache, name='dispatch')
 class PublicCourseDetailView(TemplateView):
     template_name = 'public/course_detail.html'
 
@@ -37,6 +90,9 @@ class PublicCourseDetailView(TemplateView):
         if course is None:
             raise Http404('Course not found')
         context['course'] = course
+        if course is FUNDAMENTALS:
+            context['fundamentals'] = True
+            context['downloads'] = fundamentals_files(self.request.user)
         context['enrol_url'] = 'https://wa.me/260967920605?' + urlencode({
             'text': f"Hello ADOM Institute, I would like to enrol for {course['title']}. Please confirm the next intake, schedule and fees."
         })

@@ -26,7 +26,7 @@ from rest_framework import permissions
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
 from accounts.views import HomeView, PublicPageView, PublicTuitionView, public_search
-from accounts.course_views import PublicCourseListView, PublicCourseDetailView
+from accounts.course_views import PublicCourseListView, PublicCourseDetailView, fundamentals_download
 from adom.views import health_check, robots_txt
 from academics.urls import router as academics_router
 from accounts.urls import router as accounts_router
@@ -71,6 +71,7 @@ urlpatterns = [
     path('contact/', PublicPageView.as_view(), {'page': 'contact'}, name='public_contact'),
 
     # Public website pages (templates only, no models or dashboard logic)
+    path('courses/basic-computer-literacy/files/<slug:key>/', fundamentals_download, name='fundamentals_download'),
     path('courses/', PublicCourseListView.as_view(), name='public_courses'),
     path('courses/<slug:slug>/', PublicCourseDetailView.as_view(), name='public_course_detail'),
     path('tuition/', PublicTuitionView.as_view(), name='public_tuition'),

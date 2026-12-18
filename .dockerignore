@@ -18,3 +18,4 @@ docker-compose*.yml
 .idea
 .vscode
 *.log
+private_courses/

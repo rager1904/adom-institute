@@ -21,3 +21,4 @@ db.sqlite3
 *.log
 .DS_Store
 Thumbs.db
+private_courses/

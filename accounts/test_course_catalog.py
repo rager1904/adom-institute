@@ -41,3 +41,58 @@ class PublicCourseTests(SimpleTestCase):
         response = self.client.get(reverse('public_course_detail', args=['practical-bookkeeping']))
         self.assertContains(response, 'Enquire for details')
         self.assertNotContains(response, 'K750')
+
+    def test_fundamentals_is_first_and_private(self):
+        self.assertEqual(COURSES[0]['slug'], 'basic-computer-literacy')
+        self.assertEqual(len(COURSES[0]['outline']), 6)
+        response = self.client.get(reverse('fundamentals_download', args=['study']))
+        self.assertEqual(response.status_code, 404)
+
+    def test_course_access(self):
+        from unittest.mock import Mock
+        from django.http import Http404
+        from django.test import RequestFactory
+        from .course_views import fundamentals_download, fundamentals_files
+
+        request = RequestFactory().get('/')
+        request.user = Mock(is_superuser=False, is_authenticated=True, is_active=True)
+        groups = request.user.groups.values_list
+        groups.return_value = ['Fundamentals exam access']
+        self.assertFalse(fundamentals_files(request.user))
+        groups.return_value = ['Fundamentals learners']
+        self.assertEqual(len(fundamentals_files(request.user)), 7)
+        for key in ('exam', 'teaching', 'unknown'):
+            with self.assertRaises(Http404):
+                fundamentals_download(request, key)
+        groups.return_value = ['Fundamentals learners', 'Fundamentals exam access']
+        self.assertIn('exam', fundamentals_files(request.user))
+        self.assertNotIn('teaching', fundamentals_files(request.user))
+        groups.return_value = ['Fundamentals instructors']
+        self.assertEqual(len(fundamentals_files(request.user)), 9)
+
+    def test_encrypted_course_downloads(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import Mock, patch
+        from cryptography.fernet import Fernet
+        from django.http import Http404
+        from django.test import RequestFactory
+        from .course_views import fundamentals_download
+
+        secret = Fernet.generate_key()
+        request = RequestFactory().get('/')
+        request.user = Mock(is_superuser=False, is_authenticated=True, is_active=True)
+        request.user.groups.values_list.return_value = ['Fundamentals learners']
+        with TemporaryDirectory() as tmp, self.settings(BASE_DIR=Path(tmp)), patch.dict(
+            'os.environ', FUNDAMENTALS_ARCHIVE_KEY=secret.decode()
+        ):
+            folder = Path(tmp) / 'course_packages' / 'fundamentals'
+            folder.mkdir(parents=True)
+            path = folder / 'study.enc'
+            path.write_bytes(Fernet(secret).encrypt(b'study\0example'))
+            response = fundamentals_download(request, 'study')
+            self.assertEqual(b''.join(response.streaming_content), b'example')
+            self.assertIn('no-store', response['Cache-Control'])
+            path.write_bytes(Fernet(secret).encrypt(b'exam\0restricted'))
+            with self.assertRaises(Http404):
+                fundamentals_download(request, 'study')

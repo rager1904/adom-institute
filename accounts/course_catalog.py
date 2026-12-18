@@ -27,7 +27,31 @@ def course(title, category, image, summary, *, duration='', fee='', outcomes=(),
     }
 
 
+FUNDAMENTALS = {
+    **course('Computer Fundamentals and Digital Literacy', 'ict', 'computer',
+             'Build practical computer skills for study and work through 18 lessons, six quizzes and a hands-on portfolio.',
+             duration='30 hours (proposed)',
+             outcomes=('Choose equipment for a task and explain how its components work together.',
+                       'Create, save and reopen a document using desktop tools.',
+                       'Organise files and verify that a backup can be restored.',
+                       'Evaluate online sources and send a professional email with the correct attachment.',
+                       'Protect accounts, devices and personal information.',
+                       'Document a fault and explain when to ask for technical help.'),
+             outline=(
+                 ('Computer basics and hardware', 'Compare device profiles and recommend equipment for a given scenario.'),
+                 ('Operating systems and desktop skills', 'Navigate windows, edit a short document and check your saved work.'),
+                 ('Files, folders and storage', 'Sort a folder of mixed files and test a recovery copy.'),
+                 ('Internet, search and digital communication', 'Compare sources and prepare an email with a verified attachment.'),
+                 ('Digital safety and responsible use', 'Assess privacy risks and explain your safety decisions.'),
+                 ('Basic troubleshooting and maintenance', 'Record symptoms, check possible causes and write an escalation note.'),
+             )),
+    'slug': 'basic-computer-literacy',  # Preserve existing enrolment links.
+    'credential': 'Practical training',
+    'requirements': ('No previous computer experience required', 'Access to a desktop or laptop for practical work'),
+}
+
 COURSES = [
+    FUNDAMENTALS,
     course('AI & ChatGPT for Beginners', 'ai', 'ai',
            'Learn to use AI tools confidently for everyday tasks, work and business.',
            duration='5 days', fee='K750',
@@ -55,10 +79,6 @@ COURSES = [
     course('Excel & Data Analysis', 'ai', 'excel',
            'Learn to organise, analyse and visualise data using Microsoft Excel.',
            outcomes=('Organise data in worksheets', 'Use practical formulas', 'Summarise data', 'Create clear charts')),
-    course('Basic Computer Literacy', 'ict', 'computer',
-           'Build essential computer skills for work, business and everyday life.',
-           outcomes=('Navigate a computer confidently', 'Manage files and folders',
-                     'Use common office applications', 'Practise safer internet use')),
     course('Digital Marketing', 'ict', 'marketing',
            'Explore practical ways to promote a business through digital channels.',
            outcomes=('Identify your target audience', 'Plan useful digital content',
