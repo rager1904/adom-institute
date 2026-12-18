@@ -48,3 +48,72 @@ footer{flex-wrap:wrap;margin-top:22px;border-top:1px solid #d5dfe4;padding-top:2
 .practice-steps{list-style:none;padding:0}
 .practice-steps li{margin:.7em 0;padding-left:1.4em;text-indent:-1.4em}
 .credits{margin-top:32px;font-size:14px;color:#435366}
+
+/* Keep the lesson readable independently of the staff import layout. */
+.lesson-reader .layout {
+    grid-template-columns: clamp(270px, 25vw, 344px) minmax(0, 1fr);
+}
+.lesson-reader aside {
+    padding: 24px 18px;
+    font-size: 14px;
+}
+.lesson-reader aside h2 {font-size: 20px; line-height: 1.35}
+.lesson-reader .stats {font-size: 13px; flex-wrap: wrap; gap: 4px}
+.lesson-reader progress {height: 10px; margin: 6px 0 16px}
+.lesson-reader .lesson-outline {
+    border: 0;
+    background: transparent;
+    max-height: none;
+    overflow: visible;
+}
+.lesson-outline > summary {padding: 8px 0 14px; font-size: 16px}
+.lesson-outline details {background: transparent; border-width: 1px 0 0}
+.lesson-outline details summary {padding: 12px 4px}
+.lesson-outline a {padding: 9px 12px; border-radius: 6px}
+.lesson-reader main {
+    max-width: 780px;
+    padding: 36px clamp(22px, 3vw, 42px) 72px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #27364a;
+}
+.lesson-reader h1 {font-size: clamp(26px, 2.6vw, 35px); margin-bottom: 10px; color: #101b31}
+.lesson-reader h1 + p {margin: 0 0 24px; font-size: 14px}
+.lesson-reader .label {font-size: 13px; margin-bottom: 8px}
+.lesson-reader h2 {font-size: 21px}
+.lesson-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+    gap: 16px 24px;
+    align-items: center;
+}
+.lesson-copy > * {grid-column: 1 / -1; margin: 0}
+.lesson-copy .topic:not(:first-child) {margin-top: 14px}
+.lesson-copy .prompt {font-size: 17px; margin: 6px 0 -6px}
+.lesson-copy .concept {background: transparent; padding: 0; display: block; font-size: 17px}
+.lesson-copy .terms {padding: 10px 16px}
+.lesson-copy .lesson-picture img {width: auto; max-height: 260px}
+.lesson-copy .diagram img {max-height: none; width: 100%}
+.lesson-reader .lesson-video {max-width: 620px; margin: 34px auto}
+.lesson-reader section {padding: 20px 24px; border-left-width: 3px}
+@media (min-width: 980px) {
+    .lesson-picture:has(+ p > .concept) {grid-column: 1}
+    .lesson-picture:has(+ p > .concept) img {max-height: 168px}
+    .lesson-picture + p:has(> .concept) {grid-column: 2}
+}
+@media (max-width: 760px) {
+    .lesson-reader aside:has(details) {
+        max-height: none;
+        overflow: visible;
+        padding: 14px 18px 6px;
+        border: 0;
+        border-bottom: 1px solid #d5dfe4;
+    }
+    .lesson-reader aside h2 {font-size: 16px; margin: 0 0 6px}
+    .lesson-reader progress {display: block; margin: 4px 0}
+    .lesson-outline > summary {font-size: 15px; padding: 10px 0}
+    .lesson-reader main {padding: 22px 18px 48px; line-height: 1.6}
+    .lesson-copy {row-gap: 14px}
+    .lesson-copy .lesson-picture:not(.diagram) img {max-height: 196px}
+    .lesson-reader section {padding: 16px}
+}

@@ -1,6 +1,7 @@
+<div class="lesson-copy">
 {% for part in parts %}
     {% if part.picture %}
-        <figure class="lesson-picture">
+        <figure class="lesson-picture{% if part.picture.mime == 'image/png' %} diagram{% endif %}">
             <img src="{% url 'lesson_picture' current.pk part.index %}"
                  alt="{{ part.picture.alt }}" width="{{ part.picture.width }}" height="{{ part.picture.height }}"
                  loading="lazy" decoding="async">
@@ -23,3 +24,4 @@
 {% empty %}
     {% if not content %}{{ fallback|linebreaks }}{% endif %}
 {% endfor %}
+</div>

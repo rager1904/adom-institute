@@ -8,7 +8,7 @@
 <title>{{ current.title|default:"Import lesson" }} | ADOM Institute</title>
 <link rel="stylesheet" href="{% static 'css/learning.css' %}">
 </head>
-<body>
+<body{% if current %} class="lesson-reader"{% endif %}>
 <header><a href="/">ADOM Institute</a><a href="{% url 'course_library' %}">Course library</a></header>
 <div class="layout">
 <aside>{% block side %}{% endblock %}</aside>
