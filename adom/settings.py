@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     
     # Local apps
     'accounts',
+    'learning',
     'students',
     'teachers',
     'academics',

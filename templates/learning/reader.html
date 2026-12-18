@@ -1,0 +1,35 @@
+{% extends 'learning/base.html' %}
+{% block side %}
+<h2>{{ course.title }}</h2>
+<div class="stats"><span>{{ percent }}% complete</span><span>{{ done|length }} of {{ lessons|length }} activities</span></div>
+<progress value="{{ percent }}" max="100" aria-label="Course completion"></progress>
+<h3>Course outline</h3>
+{% regroup lessons by module as sections %}
+{% for section in sections %}
+<details {% if section.grouper == current.module %}open{% endif %}>
+    <summary>{{ section.grouper.number }}. {{ section.grouper.title }}</summary>
+    {% for item in section.list %}
+    <a href="{% url 'lesson' course.slug item.pk %}" {% if item.pk == current.pk %}aria-current="page"{% endif %}>
+        {% if item.pk in done %}✓{% else %}{{ item.module.number }}.{{ item.number }}{% endif %} {{ item.title }}
+    </a>
+    {% endfor %}
+</details>
+{% endfor %}
+{% endblock %}
+{% block main %}
+<div class="label">Module {{ current.module.number }} / Lesson {{ current.number }}{% if current.pk in done %} · Completed{% endif %}</div>
+<h1>{{ current.title }}</h1>
+{{ current.body|linebreaks }}
+{% if current.activity %}<section><h2>Try it yourself</h2>{{ current.activity|linebreaks }}</section>{% endif %}
+{% if practice %}<p><a href="{% url 'fundamentals_download' practice %}">Download module {{ current.module.number }} practice files and documents (ZIP)</a></p>{% endif %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <small>Only you can see these notes in the reader. Saving an answer does not submit it for grading.</small>
+    <footer>
+        {% if previous %}<a href="{% url 'lesson' course.slug previous %}">← Previous lesson</a>{% endif %}
+        <button class="secondary" name="action" value="save">Save notes</button>
+        <button name="action" value="complete">Mark complete and continue →</button>
+    </footer>
+</form>
+{% endblock %}

@@ -35,6 +35,29 @@ class PublicCourseListView(TemplateView):
         return context
 
 
+def accessible_courses(user, slug=None):
+    from django.db.models import Count, Q
+    from learning.models import Course
+
+    if not user.is_authenticated or not user.is_active:
+        return []
+    courses = Course.objects.filter(published=True, modules__lessons__published=True)
+    if slug:
+        courses = courses.filter(slug=slug)
+    if not user.is_superuser:
+        courses = courses.filter(groups__in=user.groups.all())
+    courses = courses.annotate(
+        total=Count('modules__lessons', distinct=True),
+        completed=Count('modules__lessons', distinct=True, filter=Q(
+            modules__lessons__progress__user=user,
+            modules__lessons__progress__complete=True,
+        )),
+    ).order_by('title')
+    for course in courses:
+        course.percent = course.completed * 100 // course.total
+    return courses
+
+
 STUDY_FILES = {
     'study': 'Learner handbook and portfolio rubric',
     **{f'module-{i}': f'Module {i} - {title}'
@@ -61,6 +84,10 @@ def fundamentals_files(user):
 def fundamentals_download(request, key):
     if key not in fundamentals_files(request.user):
         raise Http404
+    return FileResponse(archive_stream(key), as_attachment=True, filename=f'fundamentals-{key}.zip')
+
+
+def archive_stream(key):
     path = settings.BASE_DIR / 'private_courses' / 'fundamentals' / f'{key}.zip'
     try:
         stream = path.open('rb')
@@ -77,7 +104,7 @@ def fundamentals_download(request, key):
         if label != key.encode():
             raise Http404
         stream = BytesIO(data)
-    return FileResponse(stream, as_attachment=True, filename=f'fundamentals-{key}.zip')
+    return stream
 
 
 @method_decorator(never_cache, name='dispatch')
@@ -90,6 +117,7 @@ class PublicCourseDetailView(TemplateView):
         if course is None:
             raise Http404('Course not found')
         context['course'] = course
+        context['reader'] = next(iter(accessible_courses(self.request.user, course['slug'])), None)
         if course is FUNDAMENTALS:
             context['fundamentals'] = True
             context['downloads'] = fundamentals_files(self.request.user)
@@ -116,5 +144,6 @@ class CourseLibraryView(TemplateView):
                 key = f'module-{number}'
                 modules.append((title, summary, key if key in files else None))
             library.append({'course': course, 'files': files, 'modules': modules})
+        context['readers'] = accessible_courses(self.request.user)
         context['library'] = library
         return context

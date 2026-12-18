@@ -11,6 +11,7 @@
                 <p class="detail-lede">{{ course.summary }}</p>
                 <div class="course-meta detail-meta"><span><i class="far fa-calendar" aria-hidden="true"></i>{{ course.duration|default:'Enquire for details' }}</span><span><i class="fas fa-signal" aria-hidden="true"></i>{{ course.level }}</span><span><i class="fas fa-award" aria-hidden="true"></i>{{ course.credential }}</span></div>
             </div>
+            {% if reader %}{% include 'learning/progress.html' %}{% endif %}
             <nav class="detail-tabs" aria-label="Course sections"><a href="#overview" class="active" aria-current="location">Overview</a><a href="#outcomes">What you’ll learn</a><a href="#outline">Course outline</a><a href="#requirements">Requirements</a></nav>
             <section class="detail-section" id="overview">
                 <h2>About this course</h2>

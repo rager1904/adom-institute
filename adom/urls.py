@@ -15,6 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+from learning import views as learning_views
 from django.contrib.sitemaps.views import sitemap
 from django.urls import path, include, re_path
 from django.conf import settings
@@ -72,6 +73,9 @@ urlpatterns = [
 
     # Public website pages (templates only, no models or dashboard logic)
     path('courses/basic-computer-literacy/files/<slug:key>/', fundamentals_download, name='fundamentals_download'),
+    path('learn/staff/import/', learning_views.upload, name='lesson_import'),
+    path('learn/<slug:slug>/', learning_views.reader, name='course_reader'),
+    path('learn/<slug:slug>/<int:pk>/', learning_views.reader, name='lesson'),
     path('learn/', CourseLibraryView.as_view(), name='course_library'),
     path('courses/', PublicCourseListView.as_view(), name='public_courses'),
     path('courses/<slug:slug>/', PublicCourseDetailView.as_view(), name='public_course_detail'),

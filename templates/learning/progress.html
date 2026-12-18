@@ -1,0 +1,8 @@
+<div class="study-progress">
+    <div>
+        <strong>{{ reader.percent }}% complete</strong>
+        <span>{{ reader.completed }} of {{ reader.total }} activities</span>
+        <progress value="{{ reader.completed }}" max="{{ reader.total }}" aria-label="Your course progress"></progress>
+    </div>
+    <a class="course-button" href="{% url 'course_reader' reader.slug %}">{% if not reader.completed %}Start learning{% elif reader.completed == reader.total %}Review course{% else %}Continue learning{% endif %} &rarr;</a>
+</div>

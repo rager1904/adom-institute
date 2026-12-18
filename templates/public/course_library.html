@@ -5,6 +5,13 @@
 <div class="course-wrap detail-page">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{% url 'public_courses' %}">All courses</a><span>/</span><span aria-current="page">Course library</span></nav>
     <div class="detail-intro"><h1>Course library</h1></div>
+    {% if user.is_superuser %}<p><a href="{% url 'lesson_import' %}">Import a lesson</a> · <a href="{% url 'admin:learning_course_changelist' %}">Manage courses</a></p>{% endif %}
+    {% for reader in readers %}
+    <section class="detail-section">
+        <h2>{{ reader.title }}</h2>
+        {% include 'learning/progress.html' %}
+    </section>
+    {% endfor %}
     {% for entry in library %}
     {% with course=entry.course files=entry.files %}
     <article class="detail-layout" id="{{ course.slug }}">

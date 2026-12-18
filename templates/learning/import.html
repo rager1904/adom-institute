@@ -1,0 +1,18 @@
+{% extends 'learning/base.html' %}
+{% block side %}
+<h2>Staff</h2>
+<a href="{% url 'course_library' %}">Course library</a>
+<a href="{% url 'lesson_import' %}" aria-current="page">Import lesson</a>
+<a href="{% url 'admin:learning_course_changelist' %}">Manage courses</a>
+<a href="{% url 'admin:learning_module_changelist' %}">Manage modules</a>
+<a href="{% url 'admin:learning_lesson_changelist' %}">Review lessons</a>
+{% endblock %}
+{% block main %}
+<h1>Import lesson</h1>
+<p>Upload one lesson at a time. Create the course and module first. The importer saves text only. Review the draft for missing diagrams, tables and formatting before publishing.</p>
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+{{ form.as_p }}
+<button>Save draft</button>
+</form>
+{% endblock %}

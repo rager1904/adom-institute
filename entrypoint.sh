@@ -54,6 +54,9 @@ python manage.py collectstatic --noinput --verbosity 0
 if [ "${RUN_MIGRATIONS:-1}" != "0" ]; then
   echo "[entrypoint] applying database migrations"
   python manage.py migrate --noinput --verbosity 1
+  if [ -n "${FUNDAMENTALS_ARCHIVE_KEY:-}" ]; then
+    python manage.py import_fundamentals
+  fi
 fi
 
 exec "$@"

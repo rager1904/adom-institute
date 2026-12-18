@@ -109,3 +109,5 @@ daphne==4.1.2
 
 # drf_yasg imports pkg_resources, which setuptools 81+ removed
 setuptools<81
+
+pypdf==6.21.4

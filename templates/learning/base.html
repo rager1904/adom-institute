@@ -1,0 +1,18 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ current.title|default:"Import lesson" }} | ADOM Institute</title>
+<link rel="stylesheet" href="{% static 'css/learning.css' %}">
+</head>
+<body>
+<header><a href="/">ADOM Institute</a><a href="{% url 'course_library' %}">Course library</a></header>
+<div class="layout">
+<aside>{% block side %}{% endblock %}</aside>
+<main>{% block main %}{% endblock %}</main>
+</div>
+</body>
+</html>
