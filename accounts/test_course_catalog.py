@@ -1,4 +1,4 @@
-from django.test import SimpleTestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 
 from .course_catalog import COURSES
@@ -96,3 +96,33 @@ class PublicCourseTests(SimpleTestCase):
             path.write_bytes(Fernet(secret).encrypt(b'exam\0restricted'))
             with self.assertRaises(Http404):
                 fundamentals_download(request, 'study')
+
+    def test_public_library(self):
+        response = self.client.get('/learn/')
+        self.assertContains(response, 'Computer Fundamentals and Digital Literacy')
+        self.assertContains(response, 'class="outline-item"', count=6)
+        self.assertContains(response, '?library=1')
+        self.assertNotContains(response, '/files/')
+        self.assertIn('no-store', response['Cache-Control'])
+
+
+@override_settings(STATICFILES_STORAGE='django.contrib.staticfiles.storage.StaticFilesStorage')
+class CourseLibraryTests(TestCase):
+    def test_library_respects_roles(self):
+        from django.contrib.auth.models import Group
+        from .models import User
+
+        user = User.objects.create_user(email='learner@example.com', password='test-only', user_type='student')
+        user.groups.add(Group.objects.get(name='Fundamentals learners'))
+        login = self.client.post(reverse('accounts:login') + '?library=1',
+                                 {'email': user.email, 'password': 'test-only'})
+        self.assertRedirects(login, '/learn/', fetch_redirect_response=False)
+        response = self.client.get('/learn/')
+        self.assertContains(response, '/files/module-', count=6)
+        self.assertContains(response, '/files/study/')
+        self.assertNotContains(response, '/files/exam/')
+        self.assertNotContains(response, '/files/teaching/')
+        user.groups.add(Group.objects.get(name='Fundamentals instructors'))
+        response = self.client.get('/learn/')
+        self.assertContains(response, '/files/teaching/')
+        self.assertContains(response, '/files/exam/')

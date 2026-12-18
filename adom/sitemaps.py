@@ -34,6 +34,7 @@ class PublicStaticSitemap(Sitemap):
     # (url name, priority, changefreq)
     _PAGES = [
         ('home', 1.0, 'weekly'),
+        ('course_library', 0.9, 'weekly'),
         ('public_courses', 0.9, 'weekly'),
         ('public_admissions', 0.9, 'monthly'),
         ('public_tuition', 0.8, 'monthly'),

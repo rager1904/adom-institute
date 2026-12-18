@@ -359,7 +359,7 @@ class LoginView(TemplateView):
     
     def get(self, request, *args, **kwargs):
         if request.user.is_authenticated:
-            return redirect('accounts:dashboard')
+            return redirect('course_library' if request.GET.get('library') == '1' else 'accounts:dashboard')
         return super().get(request, *args, **kwargs)
     
     def post(self, request, *args, **kwargs):
@@ -370,7 +370,7 @@ class LoginView(TemplateView):
         if user is not None:
             login(request, user)
             messages.success(request, f'Welcome back, {user.get_full_name()}!')
-            return redirect('accounts:dashboard')
+            return redirect('course_library' if request.GET.get('library') == '1' else 'accounts:dashboard')
         else:
             messages.error(request, 'Invalid email or password.')
             return self.get(request, *args, **kwargs)

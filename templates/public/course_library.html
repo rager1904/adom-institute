@@ -1,0 +1,52 @@
+{% extends 'public/base_courses.html' %}
+{% load static %}
+{% block seo %}{% include 'seo/meta.html' with title='Course library | ADOM Institute' description='Explore course modules and sign in for handbooks, worksheets, quizzes and practice files.' %}{% endblock %}
+{% block course_content %}
+<div class="course-wrap detail-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{% url 'public_courses' %}">All courses</a><span>/</span><span aria-current="page">Course library</span></nav>
+    <div class="detail-intro"><h1>Course library</h1></div>
+    {% for entry in library %}
+    {% with course=entry.course files=entry.files %}
+    <article class="detail-layout" id="{{ course.slug }}">
+        <div class="detail-content">
+            <section class="detail-section">
+                <h2>{{ course.title }}</h2>
+                <p class="detail-lede">{{ course.summary }}</p>
+                <div class="course-meta detail-meta">
+                    <span><i class="fas fa-layer-group" aria-hidden="true"></i>{{ entry.modules|length }} modules</span>
+                    <span>{{ course.level }}</span><span>{{ course.duration }}</span>
+                </div>
+            </section>
+            <section class="detail-section">
+                <div class="section-heading"><h2>Modules</h2></div>
+                <p>Each module includes a handout, worksheet, quiz and practice files. Extract the ZIP before starting the exercises.</p>
+                {% for title, summary, key in entry.modules %}
+                <details class="outline-item" {% if forloop.first %}open{% endif %}>
+                    <summary><span class="lesson-number">{{ forloop.counter }}</span><span>{{ title }}</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+                    <p>{{ summary }}</p>
+                    {% if key %}<p><a href="{% url 'fundamentals_download' key %}">Download module {{ forloop.counter }} (ZIP)</a></p>{% endif %}
+                </details>
+                {% endfor %}
+            </section>
+        </div>
+        <aside class="enrol-card" aria-label="Course materials">
+            <img src="{% static course.image %}" alt="" width="600" height="380">
+            <h3>Course materials</h3>
+            {% if files %}
+                <p>Read the handbook first, then work through the modules in order.</p>
+                <a class="course-button" href="{% url 'fundamentals_download' 'study' %}">Handbook and rubric (ZIP)</a>
+                {% if files.exam %}<a class="ask-question" href="{% url 'fundamentals_download' 'exam' %}">Final examination (ZIP)</a>{% endif %}
+                {% if files.teaching %}<a class="ask-question" href="{% url 'fundamentals_download' 'teaching' %}">Instructor materials (ZIP)</a>{% endif %}
+            {% elif user.is_authenticated %}
+                <p>Contact your instructor to activate access for this account.</p>
+            {% else %}
+                <p>Preview the modules here. Sign in with your enrolled account to download the materials.</p>
+                <a class="course-button" href="{% url 'accounts:login' %}?library=1">Sign in to access materials</a>
+            {% endif %}
+            <a class="ask-question" href="{% url 'public_course_detail' course.slug %}">Course details and enrolment</a>
+        </aside>
+    </article>
+    {% endwith %}
+    {% empty %}<p>No course materials are available yet.</p>{% endfor %}
+</div>
+{% endblock %}

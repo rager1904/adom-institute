@@ -20,6 +20,7 @@
                 {% elif fundamentals %}
                 <p>{{ course.summary }}</p>
                 <p>Start with the handbook. For each module, read the handout, extract the practice files, complete the worksheet and take the quiz. Save your work for your portfolio. Your instructor will release the final examination separately.</p>
+                <p><a href="{% url 'course_library' %}#{{ course.slug }}">Open in course library &rarr;</a></p>
                 {% if downloads %}
                 <h3>Course materials</h3>
                 <ul>
@@ -30,7 +31,7 @@
                 {% elif user.is_authenticated %}
                 <p>Contact your instructor to activate course access.</p>
                 {% else %}
-                <p><a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Sign in to access your course materials</a></p>
+                <p><a href="{% url 'accounts:login' %}?library=1">Sign in to access your course materials</a></p>
                 {% endif %}
                 {% else %}<p>{{ course.summary }}</p><p>Contact our team to discuss your learning goals, the programme content and the next available intake.</p>{% endif %}
                 {% if course.category == 'finance' %}<p class="risk-note">Forex and investment training is educational. Trading involves financial risk and does not guarantee profits.</p>{% endif %}

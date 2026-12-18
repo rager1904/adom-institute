@@ -42,6 +42,7 @@
                     {% elif user.user_type == 'parent' %}
                         <a class="edu-nav-link" href="{% url 'students:student_portal' %}"><i class="fas fa-user-graduate"></i><span>My Children</span></a>
                     {% endif %}
+                    <a class="edu-nav-link" href="{% url 'course_library' %}"><i class="fas fa-book-open"></i><span>Course library</span></a>
                     {% if user.user_type == 'super_admin' or user.user_type == 'administrator' or user.user_type == 'teacher' %}
                         <a class="edu-nav-link" href="{% url 'academics:dashboard' %}"><i class="fas fa-book-open-reader"></i><span>Academics</span></a>
                         <a class="edu-nav-link" href="{% url 'attendance:attendance_list' %}"><i class="fas fa-calendar-check"></i><span>Attendance</span></a>

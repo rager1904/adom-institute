@@ -100,3 +100,21 @@ class PublicCourseDetailView(TemplateView):
             'text': f"Hello ADOM Institute, I have a question about {course['title']}."
         })
         return context
+
+
+@method_decorator(never_cache, name='dispatch')
+class CourseLibraryView(TemplateView):
+    template_name = 'public/course_library.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        library = []
+        for course, access in ((FUNDAMENTALS, fundamentals_files),):
+            files = access(self.request.user)
+            modules = []
+            for number, (title, summary) in enumerate(course['outline'], 1):
+                key = f'module-{number}'
+                modules.append((title, summary, key if key in files else None))
+            library.append({'course': course, 'files': files, 'modules': modules})
+        context['library'] = library
+        return context

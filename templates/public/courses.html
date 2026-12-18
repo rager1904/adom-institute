@@ -3,7 +3,7 @@
 {% block course_content %}
 <div class="course-wrap catalogue-page">
     <div class="catalogue-heading">
-        <div><h1>Find your next course</h1><p>Practical skills for work, business and everyday life.</p></div>
+        <div><h1>Find your next course</h1><p><a href="{% url 'course_library' %}">Open the course library &rarr;</a></p></div>
         <form class="course-search" method="get" role="search" id="course-search">
             <label class="visually-hidden" for="course-query">Search courses</label><button type="submit" aria-label="Search courses"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></button><input id="course-query" name="q" type="search" maxlength="100" placeholder="Search courses" value="{{ query }}"><input type="hidden" name="category" value="{{ selected_category }}">
         </form>
