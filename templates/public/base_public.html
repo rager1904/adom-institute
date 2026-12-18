@@ -84,7 +84,7 @@
                 <li><a href="{% url 'home' %}" {% if current == 'home' %}class="active"{% endif %}>Home</a></li>
                 <li><a href="{% url 'public_about' %}" {% if current == 'public_about' %}class="active"{% endif %}>About</a></li>
                 <li class="has-drop">
-                    <a href="{% url 'public_courses' %}" {% if current == 'public_courses' or current == 'public_course_detail' or current == 'course_library' %}class="active"{% endif %}>Courses <i class="fas fa-chevron-down"></i></a>
+                    <a href="{% url 'public_courses' %}" {% if current == 'public_courses' or current == 'public_course_detail' or current == 'course_library' or current == 'lesson' or current == 'lesson_import' %}class="active"{% endif %}>Courses <i class="fas fa-chevron-down"></i></a>
                     <div class="drop">
                         <a href="{% url 'course_library' %}">Course library <span>Modules and study materials</span></a>
                         <a href="{% url 'public_tuition' %}">School of Tuition &amp; Academic Support</a>
@@ -148,6 +148,7 @@
         </div>
     </header>
 
+    {% block page_body %}
     <main>
         {% block content %}{% endblock %}
     </main>
@@ -198,6 +199,7 @@
             </div>
         </div>
     </footer>
+    {% endblock %}
 
     <script>
         (function () {

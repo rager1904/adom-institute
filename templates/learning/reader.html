@@ -1,11 +1,9 @@
 {% extends 'learning/base.html' %}
-{% load static %}
 {% block side %}
 <h2>{{ course.title }}</h2>
 <div class="stats"><span>{{ percent }}% complete</span><span>{{ done|length }} of {{ lessons|length }} activities</span></div>
 <progress value="{{ percent }}" max="100" aria-label="Course completion"></progress>
-<details class="lesson-outline" open>
-<summary>Course outline</summary>
+<nav class="lesson-outline" aria-label="Course outline">
 {% regroup lessons by module as sections %}
 {% for section in sections %}
 <details {% if section.grouper == current.module %}open{% endif %}>
@@ -16,9 +14,8 @@
     </a>
     {% endfor %}
 </details>
- {% endfor %}
-</details>
-<script src="{% static 'js/lesson-outline.js' %}" defer></script>
+{% endfor %}
+</nav>
 {% endblock %}
 {% block main %}
 <div class="label">Module {{ current.module.number }} / Lesson {{ current.number }}{% if current.pk in done %} · Completed{% endif %}</div>

@@ -118,6 +118,9 @@ class LearningTests(TestCase):
         url = reverse('lesson', args=[self.course.slug, self.lesson.pk])
         pdf = reverse('introduction_pdf', args=[self.lesson.pk])
         response = self.client.get(url)
+        self.assertContains(response, 'id="siteNav"', count=1)
+        self.assertContains(response, 'aria-controls="course-navigation"')
+        self.assertContains(response, 'id="course-navigation"', count=1)
         self.assertContains(response, 'https://www.youtube-nocookie.com/embed/BY1y_RQxIdg')
         self.assertContains(response, pdf)
         with patch('learning.views.package', return_value=b'%PDF-test'):

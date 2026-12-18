@@ -1,18 +1,31 @@
+{% extends 'public/base_public.html' %}
 {% load static %}
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{% block seo %}
 <meta name="robots" content="noindex">
 <title>{{ current.title|default:"Import lesson" }} | ADOM Institute</title>
+{% endblock %}
+{% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/learning.css' %}">
-</head>
-<body{% if current %} class="lesson-reader"{% endif %}>
-<header><a href="/">ADOM Institute</a><a href="{% url 'course_library' %}">Course library</a></header>
-<div class="layout">
-<aside>{% block side %}{% endblock %}</aside>
-<main>{% block main %}{% endblock %}</main>
+{% endblock %}
+{% block page_body %}
+<div class="learning-shell{% if current %} lesson-reader{% endif %}">
+    {% if current %}
+    <div class="lesson-tools">
+        <button type="button" class="outline-toggle" aria-controls="course-navigation" aria-expanded="true" hidden>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="1" y="2" width="18" height="16" rx="2"/><path d="M7 2v16m7-11-3 3 3 3"/>
+            </svg>
+            <span>Hide course outline</span>
+        </button>
+        <a href="{% url 'course_library' %}">Course library</a>
+    </div>
+    {% endif %}
+    <div class="layout">
+        <aside id="course-navigation">{% block side %}{% endblock %}</aside>
+        <main>{% block main %}{% endblock %}</main>
+    </div>
 </div>
-</body>
-</html>
+{% endblock %}
+{% block extra_js %}
+{% if current %}<script src="{% static 'js/lesson-outline.js' %}" defer></script>{% endif %}
+{% endblock %}
