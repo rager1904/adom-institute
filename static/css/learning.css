@@ -36,3 +36,6 @@ footer{flex-wrap:wrap;margin-top:22px;border-top:1px solid #d5dfe4;padding-top:2
 
 .lesson-video{margin:28px 0;font-size:15px}
 .lesson-video iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:10px;background:#101b31;margin-bottom:10px}
+
+.lesson-picture{margin:24px 0 12px}
+.lesson-picture img{display:block;max-width:100%;height:auto;max-height:540px;object-fit:contain;margin:auto;border-radius:8px}

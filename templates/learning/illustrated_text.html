@@ -1,0 +1,13 @@
+{% for part in parts %}
+    {% if part.picture %}
+        <figure class="lesson-picture">
+            <img src="{% url 'lesson_picture' current.pk part.index %}"
+                 alt="{{ part.picture.alt }}" width="{{ part.picture.width }}" height="{{ part.picture.height }}"
+                 loading="lazy" decoding="async">
+        </figure>
+    {% else %}
+        {{ part.text|linebreaks }}
+    {% endif %}
+{% empty %}
+    {{ fallback|linebreaks }}
+{% endfor %}

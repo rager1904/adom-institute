@@ -128,3 +128,31 @@ class LearningTests(TestCase):
         self.user.groups.clear()
         self.assertEqual(self.client.get(pdf).status_code, 404)
         self.assertEqual(self.client.get(url).status_code, 404)
+
+    def test_illustrations_preserve_edits_and_check_access(self):
+        from unittest.mock import patch
+        from .illustrations import blocks, digest
+
+        self.course.slug = 'introduction-to-computers'
+        self.course.save()
+        self.lesson.introduction_pdf = 1
+        self.lesson.body = 'Before LABELS After'
+        self.lesson.save()
+        record = {'body': digest(self.lesson.body.encode()), 'activity': digest(b''),
+                  'pictures': [{'field': 'body', 'start': 6, 'end': 14, 'mime': 'image/png',
+                                'width': 800, 'height': 400, 'alt': 'Mouse'}]}
+        self.assertEqual(blocks('Revised lesson', record, 'body')[0]['text'], 'Revised lesson')
+        url = reverse('lesson_picture', args=[self.lesson.pk, 0])
+        with patch('learning.views.illustrations', return_value=record), patch(
+                'learning.views.read_picture', return_value=b'picture') as read:
+            page = self.client.get(reverse('lesson', args=[self.course.slug, self.lesson.pk]))
+            self.assertContains(page, url)
+            self.assertNotContains(page, 'LABELS')
+            image = self.client.get(url)
+            self.assertEqual(image['Content-Type'], 'image/png')
+            self.assertIn('no-store', image['Cache-Control'])
+            self.assertEqual(b''.join(image.streaming_content), b'picture')
+            self.assertEqual(self.client.get(reverse('lesson_picture', args=[self.lesson.pk, 1])).status_code, 404)
+            self.user.groups.clear()
+            self.assertEqual(self.client.get(url).status_code, 404)
+            read.assert_called_once()

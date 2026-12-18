@@ -73,6 +73,7 @@ urlpatterns = [
 
     # Public website pages (templates only, no models or dashboard logic)
     path('courses/basic-computer-literacy/files/<slug:key>/', fundamentals_download, name='fundamentals_download'),
+    path('learn/materials/<int:pk>/images/<int:index>/', learning_views.lesson_picture, name='lesson_picture'),
     path('learn/materials/<int:pk>/pdf/', learning_views.introduction_pdf, name='introduction_pdf'),
     path('learn/staff/import/', learning_views.upload, name='lesson_import'),
     path('learn/<slug:slug>/', learning_views.reader, name='course_reader'),
