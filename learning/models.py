@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.validators import RegexValidator
 from django.db import models
 
 
@@ -37,6 +38,10 @@ class Lesson(models.Model):
     title = models.CharField(max_length=200)
     body = models.TextField()
     activity = models.TextField(blank=True)
+    youtube_id = models.CharField(max_length=11, blank=True, validators=[
+        RegexValidator(r'\A[A-Za-z0-9_-]{11}\Z', 'Enter the 11-character YouTube video ID.')
+    ])
+    introduction_pdf = models.PositiveSmallIntegerField(null=True, editable=False)
     published = models.BooleanField(default=False)
 
     class Meta:

@@ -7,9 +7,6 @@ from django.utils.text import slugify
 
 
 CATEGORIES = (
-    ('ai', 'AI & Digital Skills'),
-    ('finance', 'Finance & Forex'),
-    ('accounting', 'Accounting & Business'),
     ('ict', 'Computer & ICT'),
 )
 
@@ -50,57 +47,26 @@ FUNDAMENTALS = {
     'requirements': ('No previous computer experience required', 'Access to a desktop or laptop for practical work'),
 }
 
-COURSES = [
-    FUNDAMENTALS,
-    course('AI & ChatGPT for Beginners', 'ai', 'ai',
-           'Learn to use AI tools confidently for everyday tasks, work and business.',
-           duration='5 days', fee='K750',
-           outcomes=('Write clear, effective prompts', 'Use AI for practical work tasks',
-                     'Create and improve everyday content', 'Check AI outputs and protect sensitive data'),
-           outline=(
-               ('Day 1: Introduction to AI and ChatGPT', 'Explore what AI can do, its limitations and how to use ChatGPT.'),
-               ('Day 2: Writing effective prompts', 'Practise giving clear instructions, adding context and refining responses.'),
-               ('Day 3: AI for everyday productivity', 'Use guided exercises to draft content, summarise information and plan tasks.'),
-               ('Day 4: Practical applications and responsible use', 'Check accuracy, recognise bias and protect personal and business information.'),
-               ('Day 5: Guided project and review', 'Apply the skills in a practical task and review your learning.'),
-           )),
-    course('Forex Trading for Beginners', 'finance', 'forex',
-           'Understand forex markets, trading concepts and the importance of managing risk.',
-           duration='5 days', fee='K750',
-           outcomes=('Understand currency pairs and market terminology', 'Read basic price charts',
-                     'Recognise trading risks', 'Practise planning with a demonstration account'),
-           outline=(('Introduction to forex markets', 'Learn market terminology and how currency pairs work.'),
-                    ('Charts and market analysis', 'Explore basic chart reading and approaches to analysis.'),
-                    ('Risk awareness and practice', 'Discuss risk management and practise with simulated examples.'))),
-    course('Practical Bookkeeping', 'accounting', 'bookkeeping',
-           'Develop practical bookkeeping skills for small businesses and organisations.',
-           outcomes=('Understand basic bookkeeping records', 'Record everyday transactions',
-                     'Organise financial documents', 'Prepare simple financial summaries')),
-    course('Excel & Data Analysis', 'ai', 'excel',
-           'Learn to organise, analyse and visualise data using Microsoft Excel.',
-           outcomes=('Organise data in worksheets', 'Use practical formulas', 'Summarise data', 'Create clear charts')),
-    course('Digital Marketing', 'ict', 'marketing',
-           'Explore practical ways to promote a business through digital channels.',
-           outcomes=('Identify your target audience', 'Plan useful digital content',
-                     'Understand digital channels', 'Review basic campaign results')),
-]
-
-# Preserve discovery of programmes listed on the previous public courses page.
-ADDITIONAL_COURSES = {
-    'ai': ('Prompt Engineering', 'AI for Business', 'AI for Teachers', 'AI for Accounting', 'Digital Office Skills'),
-    'finance': ('Advanced Forex Trading', 'Financial Literacy', 'Investment Fundamentals', 'Budgeting',
-                'Cash Flow', 'Financial Management'),
-    'accounting': ('Accounting with Excel', 'ZRA Taxation & Online Returns', 'PAYE', 'NAPSA', 'NHIMA',
-                   'Business Registration', 'Entrepreneurship', 'Business Management', 'Taxation', 'Payroll',
-                   'Business startup training', 'Company registration workshops', 'Accounting software training',
-                   'Odoo & POS user training', 'Inventory management', 'Payroll administration',
-                   'Debt collection skills', 'Small-business financial management'),
-    'ict': ('Microsoft Word', 'Microsoft Excel', 'Microsoft PowerPoint', 'Internet Skills',
-            'Computer Applications', 'Introduction to Business Software'),
+INTRODUCTION = {
+    **course('Introduction to Computers', 'ict', 'computer',
+             'Practise using a computer from your first mouse click to sending an email with an attachment. Follow 24 illustrated lessons with supporting videos.',
+             outcomes=('Use a mouse and keyboard to navigate Windows.',
+                       'Organise folders and create, edit and print documents.',
+                       'Search the web, check sources and send email safely.',
+                       'Care for a computer and describe a problem when asking for help.'),
+             outline=(
+                 ('Understanding computers', 'Identify desktop components and compare types of computers.'),
+                 ('Mouse and keyboard', 'Practise clicking, dragging, scrolling and typing.'),
+                 ('Starting and navigating Windows', 'Sign in, open programs and manage windows.'),
+                 ('Files, folders and storage', 'Create folders and move, copy and rename practice files.'),
+                 ('Word processing', 'Write, format, save and print a document.'),
+                 ('Internet and information', 'Use a browser and evaluate search results.'),
+                 ('Email and communication', 'Compose messages, reply and attach a document.'),
+                 ('Safety, care and consolidation', 'Troubleshoot common issues and complete the final practical challenge.'),
+             )),
+    'requirements': ('No previous experience required', 'Access to a Windows computer for practice'),
+    'video_course': True,
 }
-for category, titles in ADDITIONAL_COURSES.items():
-    for title in titles:
-        COURSES.append(course(title, category, {'ai': 'ai', 'finance': 'forex', 'accounting': 'bookkeeping', 'ict': 'computer'}[category],
-                              f'Practical {title.lower()} training. Contact our team to discuss the programme and next intake.'))
 
+COURSES = [FUNDAMENTALS, INTRODUCTION]
 COURSES_BY_SLUG = {item['slug']: item for item in COURSES}

@@ -1,7 +1,7 @@
 {% extends 'public/base_public.html' %}
 {% load static %}
 
-{% block seo %}{% include "seo/meta.html" with title="ADOM Institute | Learn Today • Lead Tomorrow" description="ADOM Institute is an education, training and educational supplies institution in Zambia. Explore courses in AI, forex, accounting and ICT, plus curriculum books and computers for schools." %}{% endblock %}
+{% block seo %}{% include "seo/meta.html" with title="ADOM Institute | Learn Today • Lead Tomorrow" description="ADOM Institute is an education, training and educational supplies institution in Zambia. Explore courses in computer skills and digital literacy, plus curriculum books and computers for schools." %}{% endblock %}
 
 {% block content %}
 <section class="hero hero-home">
@@ -36,8 +36,8 @@
             <article class="card">
                 <div class="card-icon"><i class="fas fa-chalkboard-user"></i></div>
                 <h3>Professional Training</h3>
-                <p>AI, finance, forex, accounting and business skills delivered through practical, hands-on short courses.</p>
-                <a class="link" href="{% url 'public_courses' %}#ai">View courses <i class="fas fa-arrow-right"></i></a>
+                <p>Learn to use computers, manage documents and work safely online.</p>
+                <a class="link" href="{% url 'public_courses' %}">View courses <i class="fas fa-arrow-right"></i></a>
             </article>
             <article class="card">
                 <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
@@ -65,9 +65,9 @@
             </article>
             <article class="card">
                 <div class="card-icon"><i class="fas fa-briefcase"></i></div>
-                <h3>Business Development</h3>
-                <p>Practical entrepreneurship and business software training for professionals and small businesses.</p>
-                <a class="link" href="{% url 'public_courses' %}#accounting">View programmes <i class="fas fa-arrow-right"></i></a>
+                <h3>Learning library</h3>
+                <p>Find lessons, practical activities and your saved progress.</p>
+                <a class="link" href="{% url 'course_library' %}">Open library <i class="fas fa-arrow-right"></i></a>
             </article>
         </div>
     </div>
@@ -77,43 +77,21 @@
     <div class="wrap">
         <div class="section-head">
             <span class="eyebrow">Featured Courses</span>
-            <h2 class="section-title">Start with a five-day certificate</h2>
-            <p class="section-sub">Short, focused courses designed to build practical skills you can apply immediately.</p>
+            <h2 class="section-title">Build everyday computer skills</h2>
         </div>
-
         <div class="grid grid-2">
+            {% for course in featured_courses %}
             <article class="prog">
                 <div class="prog-head">
-                    <span class="prog-badge">Certificate Programme</span>
-                    <h3>Artificial Intelligence &amp; ChatGPT</h3>
+                    <span class="prog-badge">{{ course.outline|length }} modules</span>
+                    <h3>{{ course.title }}</h3>
                 </div>
                 <div class="prog-body">
-                    <p class="product-spec">An introduction to AI and ChatGPT for beginners, teachers, business people and professionals.</p>
-                    <div class="prog-meta">
-                        <div>Duration<strong>5 Days</strong></div>
-                        <div>Mode<strong>In-person</strong></div>
-                        <div>Award<strong>Certificate</strong></div>
-                    </div>
-                    <div class="prog-price">K750</div>
-                    <a class="btn btn-green" href="{% url 'public_admissions' %}">Enrol Now <i class="fas fa-arrow-right"></i></a>
+                    <p class="product-spec">{{ course.summary }}</p>
+                    <a class="btn btn-green" href="{% url 'public_course_detail' course.slug %}">View course <i class="fas fa-arrow-right"></i></a>
                 </div>
             </article>
-            <article class="prog">
-                <div class="prog-head">
-                    <span class="prog-badge">Certificate Programme</span>
-                    <h3>Practical Bookkeeping</h3>
-                </div>
-                <div class="prog-body">
-                    <p class="product-spec">Learn to record transactions, manage ledgers and keep accurate financial records for any small business.</p>
-                    <div class="prog-meta">
-                        <div>Duration<strong>5 Days</strong></div>
-                        <div>Mode<strong>In-person</strong></div>
-                        <div>Award<strong>Certificate</strong></div>
-                    </div>
-                    <div class="prog-price">K750</div>
-                    <a class="btn btn-green" href="{% url 'public_admissions' %}">Enrol Now <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </article>
+            {% endfor %}
         </div>
     </div>
 </section>

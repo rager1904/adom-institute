@@ -1,14 +1,35 @@
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
-from django.http import Http404
+from io import BytesIO
+
+from django.http import FileResponse, Http404
+from cryptography.fernet import InvalidToken
+from .introduction import package
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
-from accounts.course_catalog import FUNDAMENTALS
+from accounts.course_catalog import FUNDAMENTALS, INTRODUCTION
 from accounts.course_views import fundamentals_files
 from .forms import ImportForm, NotesForm
 from .models import Course, Lesson, Progress
+
+
+@never_cache
+@require_http_methods(['GET'])
+def introduction_pdf(request, pk):
+    lesson = get_object_or_404(Lesson.objects.select_related('module__course'),
+                               pk=pk, published=True, module__course__published=True,
+                               module__course__slug=INTRODUCTION['slug'],
+                               introduction_pdf__range=(1, 24))
+    if not lesson.module.course.allows(request.user):
+        raise Http404
+    try:
+        data = package(lesson.introduction_pdf)
+    except (KeyError, ValueError, FileNotFoundError, InvalidToken):
+        raise Http404 from None
+    return FileResponse(BytesIO(data), filename=f'lesson-{lesson.introduction_pdf:02}.pdf',
+                        content_type='application/pdf', as_attachment=True)
 
 
 @never_cache

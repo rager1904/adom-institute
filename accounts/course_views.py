@@ -137,13 +137,16 @@ class CourseLibraryView(TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         library = []
-        for course, access in ((FUNDAMENTALS, fundamentals_files),):
-            files = access(self.request.user)
+        for course in COURSES:
+            files = fundamentals_files(self.request.user) if course is FUNDAMENTALS else {}
             modules = []
             for number, (title, summary) in enumerate(course['outline'], 1):
                 key = f'module-{number}'
                 modules.append((title, summary, key if key in files else None))
             library.append({'course': course, 'files': files, 'modules': modules})
         context['readers'] = accessible_courses(self.request.user)
+        authorized = {reader.slug for reader in context['readers']}
+        for entry in library:
+            entry['can_read'] = entry['course']['slug'] in authorized
         context['library'] = library
         return context

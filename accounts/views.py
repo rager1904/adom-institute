@@ -181,6 +181,8 @@ class HomeView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        from .course_catalog import COURSES
+        context['featured_courses'] = COURSES
         agent_count = len(list_agent_definitions())
         context['platform_stats'] = [
             {
@@ -230,7 +232,7 @@ class PublicPageView(TemplateView):
             'summary': 'ADOM Institute is a Zambian education, training and educational supplies institution committed to empowering learners, professionals, entrepreneurs and schools through accessible education and practical skills development.',
             'sections': [
                 ('Who we are', 'We offer professional and vocational short courses, academic tuition, educational books, computers, ICT equipment and customised solutions for schools and businesses.'),
-                ('What we teach', "Our programmes focus on developing practical knowledge in artificial intelligence, information technology, finance, accounting, entrepreneurship and other essential skills for today's changing world."),
+                ('What we teach', "Our courses cover computer fundamentals, Windows, word processing, email, online safety and digital literacy."),
                 ('Supporting institutions', 'We also support educational institutions through the supply of curriculum-aligned learning materials, computer laboratory development, school library resources and ICT solutions, as well as the ADOM education management dashboard that brings learner records, classes, attendance, assessments, fees, communication and library resources into one connected workspace.'),
                 ('Our Vision', 'To become a trusted centre of excellence in practical education, digital innovation and educational resources in Zambia and beyond.'),
                 ('Our Mission', 'To empower individuals and institutions through quality learning, relevant skills, accessible educational materials and innovative technology solutions.'),
@@ -769,19 +771,14 @@ def public_search(request):
         # return useful results even when the database has no book records.
         index = [
             (
-                'AI & ChatGPT courses', 'public_courses', '#ai',
-                'School of AI & Digital Skills: artificial intelligence, ChatGPT and digital skills short courses.',
-                'ai artificial intelligence chatgpt digital skills machine learning prompt',
+                'Introduction to Computers', 'public_courses', '?q=Introduction',
+                '24 lessons with videos, from mouse skills to email attachments.',
+                'computer beginner mouse keyboard windows video email',
             ),
             (
-                'Finance & Forex courses', 'public_courses', '#finance',
-                'School of Finance, Investment & Business: forex trading, financial literacy and investment programmes.',
-                'forex trading finance investment business stock market money',
-            ),
-            (
-                'Accounting & Taxation courses', 'public_courses', '#accounting',
-                'Accounting, taxation and business administration programmes for professionals and entrepreneurs.',
-                'accounting taxation bookkeeping business administration quickbooks audit',
+                'Computer Fundamentals and Digital Literacy', 'public_courses', '?q=Fundamentals',
+                'Practise hardware, files, digital safety and troubleshooting.',
+                'computer hardware digital literacy safety troubleshooting',
             ),
             (
                 'Tuition & academic support', 'public_tuition', '',

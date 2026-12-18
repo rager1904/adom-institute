@@ -101,3 +101,30 @@ class LearningTests(TestCase):
             'document': SimpleUploadedFile('test.pdf', b'invalid')})
         self.assertContains(response, 'Could not read')
         self.assertEqual(Lesson.objects.count(), 3)
+
+    def test_video_and_pdf_access(self):
+        from unittest.mock import patch
+        from .introduction import youtube_id
+
+        self.assertEqual(youtube_id('https://youtu.be/BY1y_RQxIdg'), 'BY1y_RQxIdg')
+        self.assertEqual(youtube_id('https://www.youtube.com/watch?v=GtGVItw89NM'), 'GtGVItw89NM')
+        self.assertIsNone(youtube_id('https://www.youtube.com/results?search_query=test'))
+        self.assertIsNone(youtube_id('https://evil.example/watch?v=GtGVItw89NM'))
+        self.course.slug = 'introduction-to-computers'
+        self.course.save()
+        self.lesson.youtube_id = 'BY1y_RQxIdg'
+        self.lesson.introduction_pdf = 1
+        self.lesson.save()
+        url = reverse('lesson', args=[self.course.slug, self.lesson.pk])
+        pdf = reverse('introduction_pdf', args=[self.lesson.pk])
+        response = self.client.get(url)
+        self.assertContains(response, 'https://www.youtube-nocookie.com/embed/BY1y_RQxIdg')
+        self.assertContains(response, pdf)
+        with patch('learning.views.package', return_value=b'%PDF-test'):
+            response = self.client.get(pdf)
+            self.assertEqual(response['Content-Type'], 'application/pdf')
+            self.assertIn('no-store', response['Cache-Control'])
+            self.assertEqual(b''.join(response.streaming_content), b'%PDF-test')
+        self.user.groups.clear()
+        self.assertEqual(self.client.get(pdf).status_code, 404)
+        self.assertEqual(self.client.get(url).status_code, 404)

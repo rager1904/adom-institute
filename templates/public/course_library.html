@@ -26,7 +26,11 @@
             </section>
             <section class="detail-section">
                 <div class="section-heading"><h2>Modules</h2></div>
+                {% if course.video_course %}
+                <p>Each module has three lessons with supporting videos, practical exercises and illustrated PDFs.</p>
+                {% else %}
                 <p>Each module includes a handout, worksheet, quiz and practice files. Extract the ZIP before starting the exercises.</p>
+                {% endif %}
                 {% for title, summary, key in entry.modules %}
                 <details class="outline-item" {% if forloop.first %}open{% endif %}>
                     <summary><span class="lesson-number">{{ forloop.counter }}</span><span>{{ title }}</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
@@ -39,7 +43,10 @@
         <aside class="enrol-card" aria-label="Course materials">
             <img src="{% static course.image %}" alt="" width="600" height="380">
             <h3>Course materials</h3>
-            {% if files %}
+            {% if course.video_course and user.is_authenticated %}
+                {% if entry.can_read %}<a class="course-button" href="{% url 'course_reader' course.slug %}">Open lessons</a>
+                {% else %}<p>Contact your instructor to activate course access.</p>{% endif %}
+            {% elif files %}
                 <p>Read the handbook first, then work through the modules in order.</p>
                 <a class="course-button" href="{% url 'fundamentals_download' 'study' %}">Handbook and rubric (ZIP)</a>
                 {% if files.exam %}<a class="ask-question" href="{% url 'fundamentals_download' 'exam' %}">Final examination (ZIP)</a>{% endif %}

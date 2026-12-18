@@ -9,9 +9,9 @@ class PublicCourseTests(SimpleTestCase):
     def test_catalogue_is_paginated_with_course_links(self):
         response = self.client.get(reverse('public_courses'))
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(response.context['page_obj']), 6)
-        self.assertContains(response, reverse('public_course_detail', args=['ai-chatgpt-for-beginners']))
-        self.assertContains(response, 'More courses')
+        self.assertEqual(len(response.context['page_obj']), 2)
+        self.assertContains(response, reverse('public_course_detail', args=['introduction-to-computers']))
+        self.assertNotContains(response, 'More courses')
 
     def test_category_and_search_work_together(self):
         response = self.client.get(reverse('public_courses'), {'category': 'ict', 'q': 'computer'})
@@ -38,7 +38,7 @@ class PublicCourseTests(SimpleTestCase):
         self.assertEqual(self.client.get(reverse('public_course_detail', args=['unknown-course'])).status_code, 404)
 
     def test_unconfirmed_prices_are_not_invented(self):
-        response = self.client.get(reverse('public_course_detail', args=['practical-bookkeeping']))
+        response = self.client.get(reverse('public_course_detail', args=['introduction-to-computers']))
         self.assertContains(response, 'Enquire for details')
         self.assertNotContains(response, 'K750')
 
@@ -100,7 +100,7 @@ class PublicCourseTests(SimpleTestCase):
     def test_public_library(self):
         response = self.client.get('/learn/')
         self.assertContains(response, 'Computer Fundamentals and Digital Literacy')
-        self.assertContains(response, 'class="outline-item"', count=6)
+        self.assertContains(response, 'class="outline-item"', count=14)
         self.assertContains(response, '?library=1')
         self.assertNotContains(response, '/files/')
         self.assertIn('no-store', response['Cache-Control'])

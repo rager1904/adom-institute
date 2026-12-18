@@ -87,11 +87,9 @@
                     <a href="{% url 'public_courses' %}" {% if current == 'public_courses' or current == 'public_course_detail' or current == 'course_library' %}class="active"{% endif %}>Courses <i class="fas fa-chevron-down"></i></a>
                     <div class="drop">
                         <a href="{% url 'course_library' %}">Course library <span>Modules and study materials</span></a>
-                        <a href="{% url 'public_courses' %}#ai">School of AI &amp; Digital Skills</a>
-                        <a href="{% url 'public_courses' %}#finance">School of Finance, Investment &amp; Business</a>
-                        <a href="{% url 'public_courses' %}#accounting">School of Accounting, Taxation &amp; Business Admin</a>
                         <a href="{% url 'public_tuition' %}">School of Tuition &amp; Academic Support</a>
-                        <a href="{% url 'public_courses' %}#ict">School of Computer &amp; ICT Skills</a>
+                        <a href="{% url 'public_course_detail' 'basic-computer-literacy' %}">Computer Fundamentals and Digital Literacy</a>
+                        <a href="{% url 'public_course_detail' 'introduction-to-computers' %}">Introduction to Computers</a>
                         <a href="{% url 'public_courses' %}">View all programmes <span>Durations, fees and outlines</span></a>
                     </div>
                 </li>
@@ -166,9 +164,6 @@
                 <div>
                     <h4>Programmes</h4>
                     <ul>
-                        <li><a href="{% url 'public_courses' %}#ai">AI &amp; Digital Skills</a></li>
-                        <li><a href="{% url 'public_courses' %}#finance">Finance &amp; Forex</a></li>
-                        <li><a href="{% url 'public_courses' %}#accounting">Accounting &amp; Taxation</a></li>
                         <li><a href="{% url 'public_tuition' %}">Tuition &amp; Academic Support</a></li>
                         <li><a href="{% url 'public_courses' %}#ict">Computer &amp; ICT Skills</a></li>
                     </ul>

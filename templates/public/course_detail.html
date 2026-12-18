@@ -15,9 +15,10 @@
             <nav class="detail-tabs" aria-label="Course sections"><a href="#overview" class="active" aria-current="location">Overview</a><a href="#outcomes">What you’ll learn</a><a href="#outline">Course outline</a><a href="#requirements">Requirements</a></nav>
             <section class="detail-section" id="overview">
                 <h2>About this course</h2>
-                {% if course.slug == 'ai-chatgpt-for-beginners' %}
-                <p>This course offers a practical introduction to AI and, in particular, ChatGPT, showing you how to use these tools confidently in everyday life, work and business.</p>
-                <p>You will learn through hands-on examples and real-world scenarios, with a focus on responsible and ethical use of AI.</p>
+                {% if course.video_course %}
+                <p>Each lesson includes a supporting video, a practical exercise and a PDF. Your notes and progress are saved to your account.</p>
+                {% if not user.is_authenticated %}<p><a href="{% url 'accounts:login' %}?library=1">Sign in to start learning</a></p>
+                {% elif not reader %}<p>Contact your instructor to activate access.</p>{% endif %}
                 {% elif fundamentals %}
                 <p>{{ course.summary }}</p>
                 <p>Start with the handbook. For each module, read the handout, extract the practice files, complete the worksheet and take the quiz. Save your work for your portfolio. Your instructor will release the final examination separately.</p>
@@ -35,7 +36,6 @@
                 <p><a href="{% url 'accounts:login' %}?library=1">Sign in to access your course materials</a></p>
                 {% endif %}
                 {% else %}<p>{{ course.summary }}</p><p>Contact our team to discuss your learning goals, the programme content and the next available intake.</p>{% endif %}
-                {% if course.category == 'finance' %}<p class="risk-note">Forex and investment training is educational. Trading involves financial risk and does not guarantee profits.</p>{% endif %}
             </section>
             <section class="detail-section" id="outcomes">
                 <h2>What you’ll learn</h2>

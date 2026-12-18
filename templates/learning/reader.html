@@ -19,7 +19,20 @@
 {% block main %}
 <div class="label">Module {{ current.module.number }} / Lesson {{ current.number }}{% if current.pk in done %} · Completed{% endif %}</div>
 <h1>{{ current.title }}</h1>
+{% if current.introduction_pdf %}
+<p><a href="{% url 'introduction_pdf' current.pk %}">Download illustrated lesson (PDF)</a></p>
+{% endif %}
 {{ current.body|linebreaks }}
+{% if current.youtube_id %}
+<div class="lesson-video">
+    <h2>Supporting video</h2>
+    <iframe title="{{ current.title }} — supporting video" loading="lazy"
+        src="https://www.youtube-nocookie.com/embed/{{ current.youtube_id }}"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <a href="https://www.youtube.com/watch?v={{ current.youtube_id }}" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+</div>
+{% endif %}
 {% if current.activity %}<section><h2>Try it yourself</h2>{{ current.activity|linebreaks }}</section>{% endif %}
 {% if practice %}<p><a href="{% url 'fundamentals_download' practice %}">Download module {{ current.module.number }} practice files and documents (ZIP)</a></p>{% endif %}
 <form method="post">

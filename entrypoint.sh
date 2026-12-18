@@ -56,6 +56,7 @@ if [ "${RUN_MIGRATIONS:-1}" != "0" ]; then
   python manage.py migrate --noinput --verbosity 1
   if [ -n "${FUNDAMENTALS_ARCHIVE_KEY:-}" ]; then
     python manage.py import_fundamentals
+    python manage.py import_introduction
   fi
 fi
 

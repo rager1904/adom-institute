@@ -33,3 +33,6 @@ button:hover{background:#064825}
 footer{flex-wrap:wrap;margin-top:22px;border-top:1px solid #d5dfe4;padding-top:20px}
 .errorlist{color:#9b1a14}
 @media(max-width:760px){.layout{display:block}aside{min-height:0;padding:16px}aside h2{font-size:18px}header a:first-child{font-size:19px}header{font-size:14px}main{padding:22px 16px}aside:has(details){max-height:36vh;overflow:auto}footer>*{width:100%;text-align:center}}
+
+.lesson-video{margin:28px 0;font-size:15px}
+.lesson-video iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:10px;background:#101b31;margin-bottom:10px}
